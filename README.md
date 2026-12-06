@@ -1,17 +1,12 @@
 # ddrc
 
-DDR memory controller.
+DFI DDR memory controller with programmable JEDEC timing, periodic auto-refresh, byte-masked writes and optional Hsiao SECDED ECC.
 
-![maturity](https://img.shields.io/badge/maturity-planned-lightgrey) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
+![maturity](https://img.shields.io/badge/maturity-simulated-blue) ![license](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0%20OR%20MulanPSL--2.0-blue)
 
 Part of the [Tape-Out](https://github.com/Tape-Out) IP library: Bluespec IP over the
 bus-neutral contracts in [`hwcore`](https://github.com/Tape-Out/hwcore), assembled by
-[`xirang`](https://github.com/Tape-Out/xirang). Maturity runs `planned` -> `simulated` ->
-`fpga-proven` -> `asic-ready` -> `silicon-proven`.
-
-## Status
-
-Planned, not started. Work starts once the licence of the DDR PHY hard macro in the ECOS catalogue is settled.
+[`xirang`](https://github.com/Tape-Out/xirang).
 
 ## License
 

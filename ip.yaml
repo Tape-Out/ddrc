@@ -1,0 +1,63 @@
+name: ddrc
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: ddrc-tapeout-bsv
+  display_name: DFI DDR memory controller
+  summary: DFI DDR memory controller with programmable JEDEC timing, periodic auto-refresh, byte-masked writes and optional Hsiao SECDED ECC.
+  category: memory
+  subcategories:
+  - ddr
+  ip_family: ddrc
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  rowBits:
+    type: int
+    default: 13
+    range: [12, 14]
+  colBits:
+    type: int
+    default: 10
+    range: [8, 10]
+  banks:
+    type: choice
+    values: [4, 8]
+    default: 8
+features:
+  ecc:
+    type: bool
+    default: false
+  autoRef:
+    type: bool
+    default: true
+emit:
+- kind: bsv
+  package: Ddrc
+  module: mkDdrc
+  config_type: DdrcCfg
+  interface: DdrcIfc
+  ctrl: regs
+  pins:
+  - name: mem
+    type: RegTarget
+    targs: [32, 32]
+  - name: dfi
+    type: DfiPins
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
